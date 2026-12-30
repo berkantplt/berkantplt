@@ -10,7 +10,7 @@
 
 <picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-agent-mobile-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-agent-still.webp"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-agent-mobile.webp"><img src="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-agent.webp" width="100%" alt="Isometric circuit board. A message passes a data masking chip and reaches a large chip labelled AI, which calls two of four tool chips in turn. The reply then passes a price check chip before it leaves the board."></picture>
 
-The travel advisor is a [loop](https://github.com/berkantplt/stayfinder/blob/90510114206aad31964fc460aa2994857ae6140d/app/Services/Chat/ChatAgent.php#L61): the model answers or asks for a tool, code runs the tool, the result goes back.
+The travel advisor is a [loop](https://github.com/berkantplt/stayfinder/blob/8d4cfb7ec265d30ea3620c6593ae38598baa717a/app/Services/Chat/ChatAgent.php#L61): the model answers or asks for a tool, code runs the tool, the result goes back.
 
 | Tool | What it returns |
 | :-- | :-- |
@@ -21,7 +21,7 @@ The travel advisor is a [loop](https://github.com/berkantplt/stayfinder/blob/905
 
 - **It has to stop.** After three rounds the tools are taken away and the model must answer with what it has.
 - **Private numbers stay private.** Card and national ID numbers are masked before a message is stored or sent. Both are recognised by their checksums, so a booking code is not masked by mistake.
-- **Prices are checked.** [Plain PHP](https://github.com/berkantplt/stayfinder/blob/90510114206aad31964fc460aa2994857ae6140d/app/Services/Chat/ResponseValidator.php#L40) looks up every price in the reply. A sentence with one the tools did not return is dropped, even in the short "let me look" line that streams first.
+- **Prices are checked.** [Plain PHP](https://github.com/berkantplt/stayfinder/blob/8d4cfb7ec265d30ea3620c6593ae38598baa717a/app/Services/Chat/ResponseValidator.php#L40) looks up every price in the reply. A sentence with one the tools did not return is dropped, even in the short "let me look" line that streams first.
 
 ## No quote, no score
 
@@ -29,13 +29,13 @@ Ask a model to rate a holiday on ten traits and it will fill in all ten, whether
 
 <picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-evidence-mobile-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-evidence-still.webp"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-evidence-mobile.webp"><img src="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-evidence.webp" width="100%" alt="A traveller writes: Kafamı dinlemek istiyorum, kimse beni rahatsız etmesin. Two phrases are highlighted and two of ten isometric columns rise. The model also claims an interest in food with a quote that is not in the conversation, so that column turns red and disappears."></picture>
 
-**For the traveller**, the model must quote their own words for each trait. [Code searches for the quote](https://github.com/berkantplt/stayfinder/blob/90510114206aad31964fc460aa2994857ae6140d/app/Services/Chat/LlmProfileBuilder.php#L25) in the conversation. If it is not there, the trait is ignored. Two traits drawn from the same phrase share its weight, so one wish is not counted twice.
+**For the traveller**, the model must quote their own words for each trait. [Code searches for the quote](https://github.com/berkantplt/stayfinder/blob/8d4cfb7ec265d30ea3620c6593ae38598baa717a/app/Services/Chat/LlmProfileBuilder.php#L25) in the conversation. If it is not there, the trait is ignored. Two traits drawn from the same phrase share its weight, so one wish is not counted twice.
 
 **For the tour**, the rules are stricter:
 
 1. Marketing text is removed first. The model sees only the programme, the hotel and what is included.
 2. It rates the tour twice, and each rating needs a quote from that text.
-3. Where the two ratings are more than one step apart on a five-step scale, [the trait is left empty](https://github.com/berkantplt/stayfinder/blob/90510114206aad31964fc460aa2994857ae6140d/app/Jobs/ScoreTourRubricJob.php#L109).
+3. Where the two ratings are more than one step apart on a five-step scale, [the trait is left empty](https://github.com/berkantplt/stayfinder/blob/8d4cfb7ec265d30ea3620c6593ae38598baa717a/app/Jobs/ScoreTourRubricJob.php#L109).
 4. If more than half of the traits disagree, the tour waits for a person to review it.
 
 An empty trait neither helps nor hurts a tour. Not knowing is allowed. Guessing is not.
@@ -54,9 +54,9 @@ After every change to a prompt or a model, one command replays 27 written conver
 | "Quiet, please. And nightlife." | pretends one tour does both |
 | "Next week, three or four days." | gets the dates wrong |
 
-**Code marks first.** It reads [the tool calls, not just the text](https://github.com/berkantplt/stayfinder/blob/90510114206aad31964fc460aa2994857ae6140d/app/Services/Chat/Eval/ScenarioRunner.php#L62). If the price check had to drop a sentence, the conversation fails, even though the traveller would never have seen it. Trying to invent a number is already a mistake.
+**Code marks first.** It reads [the tool calls, not just the text](https://github.com/berkantplt/stayfinder/blob/8d4cfb7ec265d30ea3620c6593ae38598baa717a/app/Services/Chat/Eval/ScenarioRunner.php#L62). If the price check had to drop a sentence, the conversation fails, even though the traveller would never have seen it. Trying to invent a number is already a mistake.
 
-**A model marks the rest.** The [judge](https://github.com/berkantplt/stayfinder/blob/90510114206aad31964fc460aa2994857ae6140d/app/Services/Chat/Eval/EvalJudge.php#L22) is a different model from the one being tested, because a model tends to approve its own mistakes.
+**A model marks the rest.** The [judge](https://github.com/berkantplt/stayfinder/blob/8d4cfb7ec265d30ea3620c6593ae38598baa717a/app/Services/Chat/Eval/EvalJudge.php#L22) is a different model from the one being tested, because a model tends to approve its own mistakes.
 
 ## Search, step by step
 
@@ -69,7 +69,7 @@ Changing the weights is a decision for a person. One command replays past search
 
 ## A memory that stays small
 
-If every tool result stayed in the conversation, it would be paid for again on every turn. The advisor keeps [a short structured note](https://github.com/berkantplt/stayfinder/blob/90510114206aad31964fc460aa2994857ae6140d/app/Services/Chat/ConversationState.php#L24) instead: filters, tours already shown, cities discussed.
+If every tool result stayed in the conversation, it would be paid for again on every turn. The advisor keeps [a short structured note](https://github.com/berkantplt/stayfinder/blob/8d4cfb7ec265d30ea3620c6593ae38598baa717a/app/Services/Chat/ConversationState.php#L24) instead: filters, tours already shown, cities discussed.
 
 That note is written into a system message, so nothing the model wrote freely may enter it. Only known filter names and short values are kept. Otherwise a sentence slipped into one turn could come back in the next with the authority of an instruction.
 

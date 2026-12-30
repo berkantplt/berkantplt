@@ -82,7 +82,7 @@ Each juror rates every project from 1 to 5 on the competition's criteria, once. 
 ## How I work
 
 - **Measure first, then change.** turXtur's chat advisor had its test conversations before it had its code. New search weights are tried on past searches before anyone sees them.
-- **Write down why.** My code comments explain the decision, not the line. [This one](https://github.com/berkantplt/stayfinder/blob/90510114206aad31964fc460aa2994857ae6140d/app/Support/TourComparison.php#L26) says why the comparison page uses no AI.
+- **Write down why.** My code comments explain the decision, not the line. [This one](https://github.com/berkantplt/stayfinder/blob/8d4cfb7ec265d30ea3620c6593ae38598baa717a/app/Support/TourComparison.php#L26) says why the comparison page uses no AI.
 - **"I don't know" beats a guess.** If an agency has not said whether a tour needs a visa, the page leaves it blank. It does not say "no visa".
 
 ## Contact
