@@ -6,11 +6,11 @@ My main project is **turXtur**, a tour comparison platform I have built alone si
 
 | | What it is | Built with |
 | :-- | :-- | :-- |
-| **[turXtur](#turxtur)** | Tour comparison platform, live at [turxtur.com](https://turxtur.com) | Laravel, MySQL, OpenAI |
-| **[AI in turXtur](#ai-in-turxtur)** | Tool-calling agent, hybrid search, evidence checks, test set | OpenAI, embeddings, plain PHP |
-| **[Depo](#depo)** | Warehouse system run by scanning QR codes | Laravel, Vue 3, Inertia |
-| **[Space Jump](#space-jump)** | iOS arcade game | Swift, SpriteKit |
-| **[Jury](#jury)** | Scoring for project competitions | Laravel, Tailwind CSS |
+| **[turXtur](#user-content-turxtur)** | Tour comparison platform, live at [turxtur.com](https://turxtur.com) | Laravel, MySQL, OpenAI |
+| **[AI in turXtur](#user-content-ai-in-turxtur)** | Tool-calling agent, hybrid search, evidence checks, test set | OpenAI, embeddings, plain PHP |
+| **[Depo](#user-content-depo)** | Warehouse system run by scanning QR codes | Laravel, Vue 3, Inertia |
+| **[Space Jump](#user-content-space-jump)** | iOS arcade game | Swift, SpriteKit |
+| **[Jury](#user-content-jury)** | Scoring for project competitions | Laravel, Tailwind CSS |
 
 <br>
 
