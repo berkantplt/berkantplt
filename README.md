@@ -7,7 +7,7 @@ My main project is **turXtur**, a tour comparison platform I have built alone si
 | | What it is | Built with |
 | :-- | :-- | :-- |
 | **[turXtur](#user-content-turxtur)** | Tour comparison platform, live at [turxtur.com](https://turxtur.com) | Laravel, MySQL, OpenAI |
-| **[AI in turXtur](#user-content-ai-in-turxtur)** | Tool-calling agent, hybrid search, evidence checks, test set | OpenAI, embeddings, plain PHP |
+| **[AI in turXtur](#user-content-ai-in-turxtur)** | Tool-calling agent, hybrid search, evidence checks, test set | AI, embeddings, plain PHP |
 | **[Depo](#user-content-depo)** | Warehouse system run by scanning QR codes | Laravel, Vue 3, Inertia |
 | **[Space Jump](#user-content-space-jump)** | iOS arcade game | Swift, SpriteKit |
 | **[Jury](#user-content-jury)** | Scoring for project competitions | Laravel, Tailwind CSS |
@@ -33,7 +33,7 @@ The same trip to Cappadocia is sold by several agencies, with different prices, 
 
 The rule behind all of it: the model reads and writes, code decides. Anything that must be true, such as a price or a date, comes from the database or from plain PHP.
 
-<picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-agent-mobile-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-agent-still.webp"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-agent-mobile.webp"><img src="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-agent.webp" width="100%" alt="Isometric circuit board. A message passes a data masking chip and reaches a large chip labelled gpt-5.4, which calls two of four tool chips in turn. The reply then passes a price check chip before it leaves the board."></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-agent-mobile-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-agent-still.webp"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-agent-mobile.webp"><img src="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-agent.webp" width="100%" alt="Isometric circuit board. A message passes a data masking chip and reaches a large chip labelled AI, which calls two of four tool chips in turn. The reply then passes a price check chip before it leaves the board."></picture>
 
 - **[A tool-calling agent](projects/ai.md#the-agent).** Four tools, at most three rounds, and a price check on everything it says.
 - **[No quote, no score](projects/ai.md#no-quote-no-score).** The model has to quote the sentence it bases a judgement on. If the quote is not there, the judgement is thrown away.

@@ -4,11 +4,11 @@
 
 [turXtur](turxtur.md) uses language models to understand people who describe a holiday in their own words, and to read tour pages written by other people. The rule behind all of it: **the model reads and writes, code decides.**
 
-[Source code](https://github.com/berkantplt/stayfinder) · OpenAI chat and embedding models · PHP, no AI framework
+[Source code](https://github.com/berkantplt/stayfinder) · Language and embedding models · PHP, no AI framework
 
 ## The agent
 
-<picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-agent-mobile-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-agent-still.webp"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-agent-mobile.webp"><img src="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-agent.webp" width="100%" alt="Isometric circuit board. A message passes a data masking chip and reaches a large chip labelled gpt-5.4, which calls two of four tool chips in turn. The reply then passes a price check chip before it leaves the board."></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-agent-mobile-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-agent-still.webp"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-agent-mobile.webp"><img src="https://raw.githubusercontent.com/berkantplt/berkantplt/main/assets/ai-agent.webp" width="100%" alt="Isometric circuit board. A message passes a data masking chip and reaches a large chip labelled AI, which calls two of four tool chips in turn. The reply then passes a price check chip before it leaves the board."></picture>
 
 The travel advisor is a [loop](https://github.com/berkantplt/stayfinder/blob/90510114206aad31964fc460aa2994857ae6140d/app/Services/Chat/ChatAgent.php#L61): the model answers or asks for a tool, code runs the tool, the result goes back.
 
@@ -75,14 +75,14 @@ That note is written into a system message, so nothing the model wrote freely ma
 
 ## A model for each job
 
-| Job | Default model | Why |
+| Job | AI used | Why |
 | :-- | :-- | :-- |
-| Talking to the traveller | gpt-5.4 | This is where a weaker model shows |
-| Understanding a search, rating tours, reading tour pages | gpt-5.4-mini | Accuracy matters, and most of it runs once per tour |
-| Routing messages, short comments | gpt-4o-mini | Many calls, simple decisions |
-| Marking the test conversations | gpt-5.4-mini | Must not be the model being tested |
-| Meaning of tours and searches | text-embedding-3-small | Stored once per tour, cached per search |
-| Comparing tours, matching, price check | none | The answer has to be the same every time |
+| Talking to the traveller | The strongest one | This is where a weaker model shows |
+| Understanding a search, rating tours, reading tour pages | A smaller one | Accuracy matters, and most of it runs once per tour |
+| Routing messages, short comments | The smallest one | Many calls, simple decisions |
+| Marking the test conversations | A smaller one | Must not be the model being tested |
+| Meaning of tours and searches | Embeddings | Stored once per tour, cached per search |
+| Comparing tours, matching, price check | None | The answer has to be the same every time |
 
 Each one is a line in the configuration, so a model can be swapped without touching the code.
 
